@@ -24,10 +24,20 @@ def part1(data):
     return steps
 
 
+def part2(data):
+    order = ['r', 'v', 'b', 'g', 'y', 'o']
+    ordered_data = []
+
+    for letter in order:
+        ordered_data.extend([item for item in data if item == letter])
+
+    return part1(ordered_data)
+
+
 def main():
     data = (Path(__file__).parent / "input.txt").read_text()
     print("Part 1:", part1(data))
-    # print("Part 2:", part2(lines))
+    print("Part 2:", part2(data))
 
 
 if __name__ == "__main__":
